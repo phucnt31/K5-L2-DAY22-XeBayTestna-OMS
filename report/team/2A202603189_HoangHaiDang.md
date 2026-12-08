@@ -18,11 +18,12 @@
 
 - Hoàn thành bản gán độc lập lần hai (OMS 5 ảnh và Pose 17 3 ảnh) theo đúng guideline và bàn giao file XML export (`CVAT for images 1.1`) cho Reviewer (Người E) để đối chiếu với bản gán của Người B (`w08`, `w20`) và Người C (`w11`, `w13`, `w15`, `w17`).
 - Phối hợp kiểm chéo với Reviewer khi đối chiếu các điểm khác biệt giữa hai lượt gán (vị trí `seat`, trạng thái `belt`, `age`/`can_review`, scope Pose 17).
-- **Ca cụ thể đã giải quyết**: `[CẦN BỔ SUNG SAU KHI REVIEW — ghi tên ảnh, bất đồng giữa bản gán của Người D và Người B/C, và cách đã thống nhất với Reviewer]`
+- **Ca cụ thể đã giải quyết (`d22_wa15.jpg`)**: Khi đối chiếu bản gán độc lập của tôi (`work/dang_oms.xml`) với bản `before` của Người C trên `d22_wa15.jpg`, phát hiện hai bất đồng quan trọng: (1) box `child_seat` ở ghế `S5` của bản `before` (`[536.3, 179.4, 847.4, 633.0]`) kéo rộng lên cả phần tựa đầu xe cố định khiến IoU giữa hai lượt chỉ đạt `0,77`; (2) người lớn ở `S3` bản `before` để `belt=unknown`, trong khi ảnh gốc thấy rõ dây đỏ thả thẳng sau vai trên trụ C (`belt=not_fastened`). Sau khi kiểm tra ảnh gốc cùng Reviewer (Nguyễn Thiên Phúc), nhóm chốt thu gọn box `child_seat` S5 theo bản của tôi (`[553.8, 216.2, 815.6, 634.6]`) và cập nhật `belt=not_fastened` cho `S3` trong `exports/after/oms.xml`.
 
 ## Bằng chứng
 
 - **Ảnh phụ trách**: `d22_wa08.jpg`, `d22_wa11.jpg`, `d22_wa13.jpg`, `d22_wa15.jpg`, `d22_wa17.jpg`, `d22_wa20.jpg` (đối chiếu manifest tại `qc/pack_manifest.jsonl`).
-- **Bằng chứng đối chiếu & review** *(bổ sung sau khi export và review xong)*:
-  - `[CẦN BỔ SUNG: tên file XML gán độc lập / mã annotation liên quan ở exports/before/ và exports/after/]`
-  - `[CẦN BỔ SUNG: dòng log tương ứng trong qc/review_log.csv và mục Before/after trong report/team/group_report.md]`
+- **Bằng chứng đối chiếu & review**:
+  - Bản gán độc lập bàn giao nội bộ cho Reviewer: `work/dang_oms.xml` (5 ảnh, 14 box; IoU đối chiếu đạt `0,88–0,98` trên `wa08`, `wa11`, `wa13`, `wa17` và `0,77` trên `child_seat` `wa15` trước khi thu gọn) và `work/dang_pose.xml` (3 ảnh, 4 skeleton; khớp hoàn toàn `15 vis / 1 occ / 1 out` trên `wa13`, hỗ trợ đối chiếu `wa08` và `wa20`).
+  - Mã annotation liên quan đã chốt ở bản cuối `exports/after/oms.xml`: `2e0451039b057f52-b1` (`wa08`), `a227a59d85cedf62-b2` (`wa13`), `74ee075b719f8332-b2` (`wa15`), `1de5b86e08166adf-b3` (`wa17`), `693a2f20979fcd5f-b3` (`wa20`).
+  - Dòng ghi nhận trong `qc/review_log.csv`: các mục `d22_wa08.jpg`, `d22_wa11.jpg`, `d22_wa13.jpg`, `d22_wa15.jpg`, `d22_wa17.jpg`, `d22_wa20.jpg` và mục *Before/after và ca khó* trong `report/team/group_report.md`.
