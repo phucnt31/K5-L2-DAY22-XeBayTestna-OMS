@@ -26,12 +26,11 @@ Tôi phụ trách Người B trong nhóm XeBayTestna, ca sáng (`class-a`).
 
 Kiểm chéo cho thành viên khác:
 
-- [Cần điền: phần đã kiểm cho thành viên khác, ví dụ ảnh/box đã soát lại]
+- 
 
 Một ca đã giải quyết:
 
-- [Cần điền: tên ảnh, vấn đề gặp phải, căn cứ quyết định và kết quả]
-
+- 
 ## Bằng chứng
 
 - Ảnh OMS phụ trách: `d22_wa06`, `d22_wa07`, `d22_wa08`, `d22_wa09`, `d22_wa10` trong `exports/before/oms.xml` và `exports/after/oms.xml`.
